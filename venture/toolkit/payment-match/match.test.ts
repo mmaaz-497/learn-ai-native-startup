@@ -114,6 +114,17 @@ describe("payment-match: allocating one payment against open udhaar entries", ()
     expect(result.unallocatedPaisa).toBe(rs(1000));
   });
 
+  it("case 12 (awkward): compares digits in the entry id as numbers, so E2 is paid before E10", () => {
+    const E10 = entry("E10", "2026-12-11", 1000);
+    const E2same = entry("E2", "2026-12-11", 1000);
+    // E10 is passed first, and sorting ids as text would put it first too ("E1..." < "E2").
+    // Numbers are what the spec means: entry 2 was raised before entry 10.
+    const result = allocated(matchPayment(pay(1000), [E10, E2same]));
+
+    expect(result.allocations).toEqual([{ entryId: "E2", appliedPaisa: rs(1000), remainingPaisa: 0 }]);
+    expect(result.unallocatedPaisa).toBe(0);
+  });
+
   it("case 11: refuses when an entry belongs to another customer", () => {
     const otherCustomersEntry = entry("E1", "2026-12-03", 500, "C-2");
     const result = matchPayment(pay(500), [otherCustomersEntry]);

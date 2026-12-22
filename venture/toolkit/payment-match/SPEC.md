@@ -37,7 +37,11 @@ shopkeeper's register disagree with the books for ever.
 ## The rules
 
 1. **FIFO by default.** Oldest open entry first, by `date`. Two entries on the same date are
-   ordered by `entryId`, so the result is always the same for the same input.
+   ordered by `entryId`, **comparing any digits in the id as numbers, not as text**, so `E2`
+   comes before `E10`. The result is always the same for the same input. (The first version of
+   this rule just said "ordered by `entryId`". That was ambiguous, and the code took it as a
+   text comparison, which put `E10` before `E2`. I found it in review and made the rule
+   precise before the code was changed.)
 2. **A named entry overrides FIFO.** If `reference` names an open entry of this customer,
    allocate to it first; allocate anything left over by FIFO.
 3. **Overpayment is never absorbed.** Allocate what fits; return the rest as
@@ -77,5 +81,6 @@ and any currency other than PKR. Each needs its own spec.
 | 9 | One entry `E1` of 1,200. Payment 0 | Refused, `amount_not_positive`. Nothing allocated |
 | 10 | No open entries at all. Payment 1,000 | No allocations. Unallocated 1,000. Not a refusal |
 | 11 | `E1` belongs to customer B. Payer is customer A. Payment 500 | Refused, `entry_belongs_to_another_customer` |
+| 12 | **Awkward.** `E2` and `E10`, both 11 Dec, both 1,000, `E10` passed first. Payment 1,000, no reference | `E2` applied 1,000 remaining 0. `E10` untouched: ids compare as numbers, so 2 comes before 10 |
 
 **Every amount above is in rupees for reading; the tests use paisa** (1,200 is `120000`).
