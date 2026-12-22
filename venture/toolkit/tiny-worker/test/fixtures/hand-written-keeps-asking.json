@@ -1,0 +1,19 @@
+[
+  {
+    "id": "msg_handwritten_loop",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-opus-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_handwritten_loop",
+        "name": "lookupCategories",
+        "input": { "type": "all" }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": { "input_tokens": 500, "output_tokens": 50 }
+  }
+]

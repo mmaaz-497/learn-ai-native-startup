@@ -1,0 +1,22 @@
+{
+  "name": "tiny-worker",
+  "private": true,
+  "type": "module",
+  "description": "Ledger Desk's tiny AI Worker for step 2: one tool, one loop, two caps, one trace.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file=.env src/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

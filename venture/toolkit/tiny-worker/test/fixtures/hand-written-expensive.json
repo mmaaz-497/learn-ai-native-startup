@@ -1,0 +1,19 @@
+[
+  {
+    "id": "msg_handwritten_expensive",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-opus-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_handwritten_expensive",
+        "name": "lookupCategories",
+        "input": { "type": "all" }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": { "input_tokens": 6000, "output_tokens": 1500 }
+  }
+]
