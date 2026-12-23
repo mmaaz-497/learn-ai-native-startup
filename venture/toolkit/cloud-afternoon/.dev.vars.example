@@ -1,0 +1,7 @@
+# Copy to .dev.vars, which Git ignores. Never put a real value in this file.
+
+# The Neon project's own connection string. Used by the migration and the tests, never by the Worker.
+MIGRATION_DATABASE_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require"
+
+# The Worker's own role, toolkit_worker. The migration script fills this in.
+DATABASE_URL="postgresql://toolkit_worker:PASSWORD@HOST/DATABASE?sslmode=require"
