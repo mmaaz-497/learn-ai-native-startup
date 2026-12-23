@@ -6,12 +6,12 @@ Done when: `golden/cases.jsonl` has twenty made-up cases, five of them held out,
 
 ## Who set the right answers
 
-On 23 December 2026 my co-founder (Claude) filled in all twenty expected answers and their reasons, at my instruction. The step asks me and my expert to set them and says not to let Claude do it. No accountant has seen them, and I have not checked them myself yet. Each case is marked `"answer_status": "AI draft, unchecked"`.
+On 23 December 2026 my co-founder (Claude) filled in all twenty expected answers and their reasons, at my instruction. The step asks me and my expert to set them and says not to let Claude do it. No accountant has seen them. The updates below say what changed later that day; each case's `answer_status` holds its current state.
 
-What this means until I check them:
+What this means until an accountant confirms them:
 
 - The "Done when" sentence above is not met: it says every right answer is set by me and not by AI.
-- A score on this set shows how often the worker agrees with Claude's draft, not how often it is right. The worker is also a Claude model, so they may share the same mistakes.
+- A score on this set shows how often the worker agrees with answers that are mostly Claude's drafts, not how often it is right. The worker is also a Claude model, so they may share the same mistakes.
 - The score must not be shown to a customer or an investor as accuracy.
 
 **Update, the same day: c16 to c20.** My co-founder looked for sources and showed me what each one says. I accepted all five answers unchanged; I did not read the sources myself. The source for each is in the case's `source` field.
@@ -60,6 +60,29 @@ Before we charge, on at least 100 bank lines whose right answers a person has ch
 
 On step 6's twenty cases the limits are 0 costly mistakes, 1 other wrong category and 1 needless question. Meeting them means the worker is worth testing further, not that we can charge: even 20 right out of 20 could hide a real error rate of about 14 in 100. The cheaper model must meet the same limits to be chosen.
 
+## Dr. Gilsdorf rounds
+
+Graded by my co-founder on 23 December 2026, before any real model was measured. Two rounds. It also wrote the code, most of the golden set and these notes, so the grades are not independent evidence. They must be done again after the real eval.
+
+| Area | Round 1 | Round 2 | Evidence for round 2 |
+| --- | --- | --- | --- |
+| The eval's code | 8/10 | 8/10 | 17 of 17 tests pass and the type check is clean. The whole eval ran on invented answers. Not 9.5: it has never called a real model, and one free run did not finish in 55 seconds, for a reason not found |
+| The golden set | 6/10 | 6/10 | Twenty cases, five held out. Not 9.5: fourteen answers are AI drafts I accepted, no accountant has confirmed any, and all twenty lines are invented |
+| Safety and privacy | 9/10 | 9/10 | No Anthropic key in the last commit; every name in the cases is made up; a paid run refuses to start without a key and stops starting jobs after $1. Not 9.5: that limit has never met a real bill |
+| Clarity for a reader | 7/10 | 9/10 | The notes no longer contradict themselves. Not 9.5: most of the words are my co-founder's, not mine |
+
+**What round 1 found, all fixed:** these notes still said every answer was marked unchecked and that I had looked at none; and the reflection still planned to start with c16 to c20, which we had already gone through.
+
+**Not graded, because it does not exist yet:** the worker's real score, its real cost and the choice of model.
+
+**Why it stopped at two rounds:** what is left needs an API key, an accountant, a second AI or me.
+
+## What I would do differently
+
+*(Drafted by my co-founder at my instruction, from what happened in this step; not my own words.)*
+
+I would write the right answers myself first and only then ask AI for its opinion. I let AI fill in all twenty, so I ended up accepting answers instead of deciding them. The six I set myself are the ones I can defend best.
+
 ## Practice
 
 Practice: 8 of 10 (1 A, 2 D, 3 A C, 4 B, 5 A, 6 A, 7 C, 8 D, 9 C, 10 A)
@@ -73,4 +96,4 @@ Answered on 23 December 2026 with the practice-questions skill: question 1 first
 
 - What I learned: a cheaper model can cost more per job. In practice question 5, I counted one wrong job for the economy model instead of four; with all four counted, it costs $0.41 a job against $0.14.
 - What was hard, and how I got past it: I had no API key, so no real model could be measured. We built the eval anyway and tested it on invented answers, which cost nothing; the real run is still to do.
-- What I will learn next on my own: how to check the twenty right answers against a real bookkeeping source, starting with c16 to c20.
+- What I will learn next on my own: how a bookkeeper records goods returned to a supplier (c17) and the cost of bringing stock in (c06), the two answers I am least sure of.
