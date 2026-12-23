@@ -24,7 +24,7 @@
     "content": [
       {
         "type": "text",
-        "text": "5000 Stock purchases. CITY WHOLESALE GROCERS is a wholesaler and the line is money going out (DR), so this is stock bought to resell."
+        "text": "{\"reason\": \"CITY WHOLESALE GROCERS is a wholesaler and the line is money going out (DR), so this is stock bought to resell.\", \"category\": \"5000\"}"
       }
     ],
     "stop_reason": "end_turn",

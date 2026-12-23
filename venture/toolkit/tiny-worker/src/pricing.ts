@@ -2,10 +2,11 @@
 
 // US dollars per million tokens, from Anthropic's published price table (standard rate, prompts under 100K tokens).
 // Check https://platform.claude.com/docs/en/about-claude/pricing before you trust a cost: prices change.
-export const PRICES_CHECKED_ON = "2026-12-22";
+export const PRICES_CHECKED_ON = "2026-12-23";
 const PRICES: Record<string, { input: number; output: number }> = {
   "claude-opus-5-5": { input: 4, output: 20 },
   "claude-sonnet-5-5": { input: 2, output: 10 },
+  "claude-sonnet-5-6": { input: 2, output: 10 },
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
 };
 

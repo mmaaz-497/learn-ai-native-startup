@@ -1,5 +1,6 @@
 // The agent loop: call the model, run the tool it asks for, send the result back, and stop for one of a few clear reasons.
 import type Anthropic from "@anthropic-ai/sdk";
+import { type Answer, answerFormat, parseAnswer } from "./answer.ts";
 import { costUsd } from "./pricing.ts";
 import { lookupCategories, lookupCategoriesTool } from "./tools.ts";
 
@@ -21,7 +22,7 @@ export interface TraceEntry {
 }
 
 export interface RunResult {
-  answer: string | null;
+  answer: Answer | null;
   stoppedBecause: StoppedBecause;
   detail: string;
   totalCostUsd: number;
@@ -39,8 +40,9 @@ export interface RunOptions {
 // The job description the model gets with every call.
 const SYSTEM =
   "You keep the books for a small kiryana (grocery) shop. For each bank line, look up the shop's categories " +
-  "with lookupCategories, then suggest exactly one category by code and name and say why in one or two sentences. " +
-  "If no category fits, say so instead of guessing.";
+  "with lookupCategories, then give exactly one category's code and say why in one or two sentences. " +
+  "DR is money out of the bank account and CR is money in. " +
+  "If no category fits, or only the owner could settle it, answer NONE instead of guessing.";
 
 export async function runWorker(options: RunOptions): Promise<RunResult> {
   const { task, callModel, model = "claude-opus-5-5", maxTurns = 5, maxCostUsd = 0.05 } = options;
@@ -51,7 +53,7 @@ export async function runWorker(options: RunOptions): Promise<RunResult> {
   let totalCostUsd = 0;
   let turn = 0;
 
-  const stop = (stoppedBecause: StoppedBecause, detail: string, answer: string | null = null): RunResult => ({
+  const stop = (stoppedBecause: StoppedBecause, detail: string, answer: Answer | null = null): RunResult => ({
     answer,
     stoppedBecause,
     detail,
@@ -69,7 +71,7 @@ export async function runWorker(options: RunOptions): Promise<RunResult> {
       max_tokens: 2000, // a cap on ONE call's output, so a single call can't run far past the dollar cap
       system: SYSTEM,
       tools: [lookupCategoriesTool],
-      output_config: { effort: "low" }, // a one-line categorisation doesn't need deep thinking
+      output_config: { effort: "low", format: answerFormat }, // a one-line categorisation doesn't need deep thinking
       messages,
     });
 
@@ -90,10 +92,12 @@ export async function runWorker(options: RunOptions): Promise<RunResult> {
 
     // 3. Why did the model stop writing? Only "end_turn" (an answer) and "tool_use" (a request) are normal.
     if (response.stop_reason === "end_turn") {
-      const answer = response.content
+      const text = response.content
         .filter((block): block is Anthropic.TextBlock => block.type === "text")
         .map((block) => block.text)
         .join("\n");
+      const answer = parseAnswer(text);
+      if (!answer) return stop("unexpected", `The answer on turn ${turn} was not in the agreed format.`);
       return stop("answered", `The model answered on turn ${turn}.`, answer);
     }
     if (response.stop_reason === "refusal") {

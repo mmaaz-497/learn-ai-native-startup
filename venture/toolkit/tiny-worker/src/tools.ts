@@ -48,6 +48,9 @@ const CHART: Category[] = [
   { code: "3000", name: "Owner drawings", kind: "equity", note: "Money the owner takes out for home. Not a shop expense." },
 ];
 
+// The codes an answer may use.
+export const CATEGORY_CODES = CHART.map((c) => c.code);
+
 // Our code runs this when the model asks for the tool. It returns text, because a tool result goes back to the model as text.
 export function lookupCategories(input: unknown): string {
   // strict: true should guarantee the shape, but we check anyway: never trust input from a model blindly.

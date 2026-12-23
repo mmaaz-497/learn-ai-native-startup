@@ -9,13 +9,18 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "start": "node --env-file=.env src/run.ts"
+    "start": "node --env-file=.env src/run.ts",
+    "eval:mock": "node eval/run.ts dev --mock",
+    "eval:dev": "node eval/run.ts dev",
+    "eval:held-out": "node eval/run.ts held-out"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.24.0"
+    "@anthropic-ai/sdk": "^1.24.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "promptfoo": "^0.128.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

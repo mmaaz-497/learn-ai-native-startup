@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# The eval: the same bank lines, on two models. Run it with the npm scripts in package.json, which add a spending limit.
+description: The tiny worker on made-up kiryana bank lines
+
+prompts:
+  - "Suggest a category for the bank line '{{input}}' and say why."
+
+providers:
+  - id: file://provider.ts
+    label: claude-opus-5-5
+    config: { model: claude-opus-5-5 }
+  - id: file://provider.ts
+    label: claude-haiku-5-5
+    config: { model: claude-haiku-5-5 }
+
+tests: file://eval/tests.ts
+
+defaultTest:
+  options:
+    provider: file://eval/judge.ts
+  assert:
+    # Code decides the category: it is exactly right, or it is wrong.
+    - type: javascript
+      metric: category
+      value: JSON.parse(output).category === context.vars.expected
+    # A model judges only the reason, and only when the category is right. Its rubric is in eval/judge.ts.
+    - type: llm-rubric
+      metric: reason
+      value: The reason supports the category.

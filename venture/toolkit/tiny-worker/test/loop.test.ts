@@ -45,7 +45,7 @@ describe("tiny worker loop", () => {
 
     // The loop stopped because the model answered.
     expect(result.stoppedBecause).toBe("answered");
-    expect(result.answer).toContain("5000 Stock purchases");
+    expect(result.answer?.category).toBe("5000");
 
     // Cost: (900 x $4 + 120 x $20) / 1M = $0.006, plus (1500 x $4 + 200 x $20) / 1M = $0.010.
     expect(result.totalCostUsd).toBeCloseTo(0.016, 6);

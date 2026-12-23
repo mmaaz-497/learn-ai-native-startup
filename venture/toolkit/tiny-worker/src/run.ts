@@ -37,7 +37,7 @@ try {
   }
   console.log(`\nStopped because: ${result.stoppedBecause}. ${result.detail}`);
   console.log(`Total cost: $${result.totalCostUsd.toFixed(4)}`);
-  console.log(`\nAnswer:\n${result.answer ?? "(none)"}`);
+  console.log(`\nAnswer:\n${result.answer ? `${result.answer.category}: ${result.answer.reason}` : "(none)"}`);
 } catch (error) {
   // Typed errors from the SDK, most specific first. The message never contains the key.
   if (error instanceof Anthropic.AuthenticationError) console.error("The key was refused. Check ANTHROPIC_API_KEY in .env.");
